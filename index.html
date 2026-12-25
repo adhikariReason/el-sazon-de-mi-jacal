@@ -84,6 +84,14 @@ footer .priv p{padding:.35rem 0 0;max-width:42em}
 .who{display:block;font:650 1.0625rem/1.4 var(--text);margin-top:.6rem;letter-spacing:0}
 .fb{display:inline-block;font-weight:700;border:2px solid currentColor;border-radius:var(--r,4px);padding:.55rem 1.1rem;margin:0 0 1.5rem;text-decoration:none}
 .fb:hover{text-decoration:underline;text-underline-offset:.2em}
+/* Heads-up when someone calls outside business hours */
+.heads{width:min(30rem,calc(100vw - 2rem));padding:1.5rem;border:0;border-radius:min(var(--r,4px),16px);background:#fff;color:var(--ink)}
+.heads::backdrop{background:rgba(0,0,0,.6)}
+.heads h2{font-size:1.625rem;line-height:1.2}
+.heads p{margin-top:.75rem}
+.heads .go{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
+.heads .btn{flex:1 1 10rem;font-family:inherit;font-size:1.1875rem;line-height:1.25;padding:.8rem 1rem;cursor:pointer}
+.heads .later{background:transparent;border-color:currentColor;color:inherit}
 </style>
 </head>
 <body>
@@ -96,43 +104,65 @@ footer .priv p{padding:.35rem 0 0;max-width:42em}
 <section class="menu"><div class="in"><h2 data-es="Qué pedir">What to order</h2><div class="cols">
  <div><h3>Tacos</h3><ul class="t"><li>Asada<span data-es="Res asada">Steak</span></li><li>Pollo<span data-es=" ">Chicken</span></li><li>Pastor<span data-es="Puerco adobado">Spiced pork</span></li><li>Lengua<span data-es="Lengua de res">Beef tongue</span></li><li>Barbacoa<span data-es="Res cocida lento">Slow-cooked beef</span></li><li>Tripa<span data-es=" ">Tripe</span></li><li>Cachete<span data-es="Cachete de res">Beef cheek</span></li><li>Carnitas<span data-es="Puerco cocido lento">Slow-cooked pork</span></li><li>Cabeza<span data-es="Cabeza de res">Beef head</span></li><li>Buche<span data-es="Buche de puerco">Pork stomach</span></li><li>Birria<span data-es="Carne guisada">Stewed meat</span></li><li>Chorizo<span data-es=" ">Mexican sausage</span></li><li>Campechanos<span data-es="Mezcla de carnes">A mix of meats</span></li><li>Picadillo<span data-es="Carne molida">Ground beef</span></li><li>Camarón<span data-es=" ">Shrimp</span></li></ul><p class="small" data-es="Con cebolla y cilantro. Cebolla asada y jalapeños aparte.">Served with onions and cilantro, with grilled onion and jalapeños on the side.</p></div>
  <div><h3 data-es="Además de tacos">Besides tacos</h3><ul><li>Burritos</li><li>Quesadillas</li><li>Tortas<span data-es="En pan mexicano">Mexican sandwiches</span></li><li>Pizza birria<span data-es="Queso mozzarella, carne, cebolla y cilantro, con consomé aparte">Mozzarella, meat, onion and cilantro, with consomé on the side</span></li><li>Sopes y gorditas</li><li>Mulitas y tostadas</li><li>Pupusas<span data-es="La de queso con chicharrón es de las favoritas">Cheese and pork is a favorite</span></li><li>Tamales<span data-es="De pollo o puerco">Chicken or pork</span></li><li>Empanadas</li><li>Nachos</li><li>Menudo<span data-es="Solo fines de semana">Weekends only</span></li><li>Aguas frescas<span data-es="También hay sodas mexicanas">Fresh fruit drinks, and Mexican sodas too</span></li></ul></div></div>
- <p class="small" data-es="El menú puede cambiar. Llame para saber qué hay hoy y los precios. Aceptan tarjetas.">The menu can change. Call for what's on today and prices. Cards are accepted.</p></div></section>
-<section><div class="in plate"><img src="photos/tacos.jpg" width="1211" height="908" alt="Street tacos with onion and cilantro, a grilled jalapeño, lime, radish and red salsa" loading="lazy"><div><h2 data-es="Hechos al momento">Made when you order</h2><p style="margin-top:1rem" data-es="Puede tardar unos 20 minutos. Hay mesas afuera, o llame antes y pase a recoger.">It can take about 20 minutes. There are picnic tables outside, or call ahead and pick it up.</p></div></div></section>
-<section class="salsa"><p class="g"><b data-es="La verde pica">Green has a kick</b><span data-es="Empiece con esta.">Start with this one.</span></p><p class="r"><b data-es="La roja pica más">Red is hot</b><span data-es="Pruebe un poquito primero.">Try a little first.</span></p></section>
+ <p class="small" data-es="Nuestro menú puede cambiar. Llámenos para saber qué hay hoy y los precios. Aceptamos tarjetas.">Our menu can change. Call us for what's on today and prices. We take cards.</p></div></section>
+<section><div class="in plate"><img src="photos/tacos.jpg" width="1211" height="908" alt="Street tacos with onion and cilantro, a grilled jalapeño, lime, radish and red salsa" loading="lazy"><div><h2 data-es="Hechos al momento">We make it when you order</h2><p style="margin-top:1rem" data-es="Puede tardar unos 20 minutos. Tenemos mesas afuera, o llámenos antes y pase a recoger.">It can take about 20 minutes. We have picnic tables outside, or call us ahead and pick it up.</p></div></div></section>
+<section class="salsa"><p class="g"><b data-es="Nuestra verde pica">Our green has a kick</b><span data-es="Empiece con esta.">Start with this one.</span></p><p class="r"><b data-es="Nuestra roja pica más">Our red is hot</b><span data-es="Pruebe un poquito primero.">Try a little first.</span></p></section>
 <section class="said"><div class="in"><blockquote class="first" lang="en">“The tripe ones are the best but I honestly did not have a bad one in the batch”<span class="who">Jackie D.</span></blockquote><blockquote style="margin-top:2.25rem" lang="en">“Their green sauce is bomb! It has a kick to it if you don't like spicy. Their red sauce though, is SPICY.”<span class="who">ChelseaMuslimah</span></blockquote><blockquote lang="en">“Delicious street tacos, served out of a good truck. Made to order, about a 20 minute wait.”<span class="who">Caleb K.</span></blockquote>
 <p class="small" style="margin-top:1.75rem"><span data-es="De las reseñas de tres clientes en Google.">From three customers' Google reviews.</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=El+Saz%C3%B3n+de+mi+Jacal+1226+S+Caraway+Rd%2C+Jonesboro%2C+AR+72401&amp;query_place_id=ChIJbUolCQAr1IcRory1gH1yFB0" data-es="Leer todas en Google">Read all of them on Google</a></p></div></section>
-<section style="padding-top:0"><div class="in find"><div><h2 data-es="Busque la troca">Look for the truck</h2><address>1226 S Caraway Rd<br>Jonesboro, AR 72401<br><a href="tel:+18706093190">870-609-3190</a></address>
-<a class="fb" href="https://www.facebook.com/people/El-saz%C3%B3n-de-mi-jacal/100095629175090/" data-es="Véalos en Facebook">See them on Facebook</a>
+<section style="padding-top:0"><div class="in find"><div><h2 data-es="Busque nuestra troca">Look for our truck</h2><address>1226 S Caraway Rd<br>Jonesboro, AR 72401<br><a href="tel:+18706093190">870-609-3190</a></address>
+<a class="fb" href="https://www.facebook.com/people/El-saz%C3%B3n-de-mi-jacal/100095629175090/" data-es="Véanos en Facebook">See us on Facebook</a>
  <table><tbody><tr><th scope="row" data-es="Lunes a sábado">Monday to Saturday</th><td>10:30 am to 9:00 pm</td></tr><tr><th scope="row" data-es="Domingo">Sunday</th><td data-es="Cerrado">Closed</td></tr></tbody></table>
- <p class="small" data-es="Todo se hace al momento. Si tiene prisa, llame antes de venir.">Everything is made to order. If you're in a hurry, call before you come.</p></div><div class="map" data-title="Map to 1226 S Caraway Rd, Jonesboro" data-map="https://www.google.com/maps?q=El+Saz%C3%B3n+de+mi+Jacal+1226+S+Caraway+Rd%2C+Jonesboro%2C+AR+72401&amp;z=15&amp;output=embed"><button class="showmap" type="button" data-es="Ver el mapa">Show the map</button><a href="https://www.google.com/maps/search/?api=1&amp;query=El+Saz%C3%B3n+de+mi+Jacal+1226+S+Caraway+Rd%2C+Jonesboro%2C+AR+72401&amp;query_place_id=ChIJbUolCQAr1IcRory1gH1yFB0" data-es="Abrir en Google Maps">Open in Google Maps</a></div></div></section>
+ <p class="small" data-es="Hacemos todo al momento. Si tiene prisa, llámenos antes de venir.">We make everything to order. If you're in a hurry, call us before you come.</p></div><div class="map" data-title="Map to 1226 S Caraway Rd, Jonesboro" data-map="https://www.google.com/maps?q=El+Saz%C3%B3n+de+mi+Jacal+1226+S+Caraway+Rd%2C+Jonesboro%2C+AR+72401&amp;z=15&amp;output=embed"><button class="showmap" type="button" data-es="Ver el mapa">Show the map</button><a href="https://www.google.com/maps/search/?api=1&amp;query=El+Saz%C3%B3n+de+mi+Jacal+1226+S+Caraway+Rd%2C+Jonesboro%2C+AR+72401&amp;query_place_id=ChIJbUolCQAr1IcRory1gH1yFB0" data-es="Abrir en Google Maps">Open in Google Maps</a></div></div></section>
 </main>
 <footer><div class="in"><p>El Sazón de mi Jacal, 1226 S Caraway Rd, Jonesboro, AR 72401</p><p class="small">Student concept, not affiliated with or approved by the business.</p><p class="small" data-es="Las fotos y reseñas vienen de su perfil de Google.">Photos and reviews are from the Google listing.</p><details class="priv"><summary data-es="Privacidad">Privacy</summary><p data-es="Este sitio no usa cookies, formularios ni rastreo de visitas, y no guarda ningún dato suyo. Si toca Ver el mapa, el mapa viene de Google, que puede ver su dirección IP y poner sus propias cookies. La empresa que aloja este sitio puede guardar registros básicos de visitas.">This site has no cookies, forms or visitor tracking, and it doesn't store anything about you. If you tap Show the map, the map comes from Google, which can see your IP address and may set its own cookies. The company that hosts this site may keep basic visit logs.</p></details></div></footer>
 <nav class="bar" aria-label="Contact"><a class="btn" href="tel:+18706093190" data-es="Llamar">Call</a><a class="btn two" href="https://www.google.com/maps/dir/?api=1&amp;destination=El+Saz%C3%B3n+de+mi+Jacal+1226+S+Caraway+Rd%2C+Jonesboro%2C+AR+72401&amp;destination_place_id=ChIJbUolCQAr1IcRory1gH1yFB0" data-es="Cómo llegar">Directions</a></nav>
+<dialog class="heads" id="heads" aria-labelledby="heads-t" aria-describedby="heads-w"><h2 id="heads-t" data-es="Es posible que estemos cerrados">We might be closed</h2><p id="heads-w"></p><div class="go"><a class="btn" href="tel:+18706093190" data-es="Llamar de todos modos">Call anyway</a><button class="btn later" type="button" data-es="Ahora no">Not now</button></div></dialog>
 <script>
 // Shop time, whatever time zone the visitor is in. Times are minutes after midnight.
-(function(){
+function hours(){
  var H=[null,[630,1260],[630,1260],[630,1260],[630,1260],[630,1260],[630,1260]],NAMES=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
  function t(m){var h=Math.floor(m/60),n=m%60;return m===720?'noon':((h%12)||12)+':'+(n<10?'0':'')+n+(h<12?' am':' pm')}
  var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'long',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
  var d=NAMES.indexOf(p.weekday),m=+p.hour*60+ +p.minute,md=p.month+'/'+p.day,s,i;
- var row=document.querySelector('[data-d="'+d+'"]');if(row)row.classList.add('now');
  var holiday=['1/1','7/4','12/24','12/25'].indexOf(md)>=0||(p.month==='11'&&d===4&&+p.day>=22&&+p.day<=28);
- if(holiday)s='It\'s a holiday. Call to check today\'s hours.';
- else if(H[d]&&m>=H[d][0]&&m<H[d][1])s='Open now until '+t(H[d][1])+'.';
- else if(H[d]&&m<H[d][0])s='Closed right now. Opens at '+t(H[d][0])+' today.';
- else for(i=1;i<8;i++){var n=(d+i)%7;if(H[n]){s='Closed right now. Opens '+(i===1?'tomorrow':NAMES[n])+' at '+t(H[n][0])+'.';break}}
- document.querySelectorAll('.status').forEach(function(e){e.textContent=s});
+ if(holiday)return {day:d,open:false,text:'It\'s a holiday. Call us to check today\'s hours.',why:'It\'s a holiday, so our hours may be different today.'};
+ if(H[d]&&m>=H[d][0]&&m<H[d][1])return {day:d,open:true,text:'Open now until '+t(H[d][1])+'.'};
+ if(H[d]&&m<H[d][0])s='We open at '+t(H[d][0])+' today.';
+ else for(i=1;i<8;i++){var n=(d+i)%7;if(H[n]){s='We open '+(i===1?'tomorrow':NAMES[n])+' at '+t(H[n][0])+'.';break}}
+ return {day:d,open:false,text:'We\'re closed right now. '+s,why:s};
+}
+(function(){
+ var h=hours(),row=document.querySelector('[data-d="'+h.day+'"]');if(row)row.classList.add('now');
+ document.querySelector('.status').textContent=h.text;
 })();
+
+var DAYS={Sunday:'domingo',Monday:'lunes',Tuesday:'martes',Wednesday:'miércoles',Thursday:'jueves',Friday:'viernes',Saturday:'sábado'};
+function spanish(s){return s.replace("It's a holiday. Call us to check today's hours.",'Es día festivo. Llámenos para confirmar el horario de hoy.')
+ .replace("It's a holiday, so our hours may be different today.",'Es día festivo, así que nuestro horario puede ser diferente hoy.')
+ .replace('Open now until','Abierto ahora hasta las').replace("We're closed right now.",'Estamos cerrados por ahora.')
+ .replace(/We open at (.*) today\.$/,'Abrimos hoy a las $1.').replace('We open tomorrow at','Abrimos mañana a las')
+ .replace(/We open (\w+) at/,function(_,d){return 'Abrimos el '+DAYS[d]+' a las'})}
 
 // English and Spanish. The Spanish text sits next to the English in data-es.
 (function(){
  var btn=document.getElementById('lang'),es=false,st=document.querySelector('.status'),en=st.textContent;
- var days={Sunday:'domingo',Monday:'lunes',Tuesday:'martes',Wednesday:'miércoles',Thursday:'jueves',Friday:'viernes',Saturday:'sábado'};
- function stat(s){return s.replace(/^It's a holiday.*/,'Es día festivo. Llame para confirmar el horario de hoy.').replace('Open now until','Abierto ahora hasta las').replace('Closed right now. Opens at','Cerrado por ahora. Abre a las').replace(/ today\.$/,' de hoy.').replace('Closed right now. Opens tomorrow at','Cerrado por ahora. Abre mañana a las').replace(/Closed right now\. Opens (\w+) at/,function(_,d){return 'Cerrado por ahora. Abre el '+days[d]+' a las'})}
  document.querySelectorAll('[data-es]').forEach(function(e){e.dataset.en=e.textContent});
  btn.addEventListener('click',function(){es=!es;document.documentElement.lang=es?'es':'en';
   document.querySelectorAll('[data-es]').forEach(function(e){e.textContent=es?e.dataset.es:e.dataset.en});
-  st.textContent=es?stat(en):en;btn.textContent=es?'English':'Español';btn.lang=es?'en':'es'});
+  st.textContent=es?spanish(en):en;btn.textContent=es?'English':'Español';btn.lang=es?'en':'es'});
+})();
+// Outside business hours, give people a heads-up before the call goes through
+(function(){
+ var box=document.getElementById('heads');if(!box.showModal)return;
+ document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="tel:"]');if(!a||box.contains(a))return;
+  var h=hours();if(h.open)return;
+  e.preventDefault();document.getElementById('heads-w').textContent=document.documentElement.lang==='es'?spanish(h.why):h.why;box.showModal();
+ });
+ box.addEventListener('click',function(e){
+  var r=box.getBoundingClientRect(),out=e.target===box&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);
+  if(out||e.target.closest('.btn'))box.close();
+ });
 })();
 // Nothing loads from Google until someone asks for the map
 document.querySelector('.showmap').addEventListener('click',function(){
