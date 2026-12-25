@@ -117,6 +117,7 @@ footer .priv p{padding:.35rem 0 0;max-width:42em}
 <footer><div class="in"><p>El Sazón de mi Jacal, 1226 S Caraway Rd, Jonesboro, AR 72401</p><p class="small">Student concept, not affiliated with or approved by the business.</p><p class="small" data-es="Las fotos y reseñas vienen de su perfil de Google.">Photos and reviews are from the Google listing.</p><details class="priv"><summary data-es="Privacidad">Privacy</summary><p data-es="Este sitio no usa cookies, formularios ni rastreo de visitas, y no guarda ningún dato suyo. Si toca Ver el mapa, el mapa viene de Google, que puede ver su dirección IP y poner sus propias cookies. La empresa que aloja este sitio puede guardar registros básicos de visitas.">This site has no cookies, forms or visitor tracking, and it doesn't store anything about you. If you tap Show the map, the map comes from Google, which can see your IP address and may set its own cookies. The company that hosts this site may keep basic visit logs.</p></details></div></footer>
 <nav class="bar" aria-label="Contact"><a class="btn" href="tel:+18706093190" data-es="Llamar">Call</a><a class="btn two" href="https://www.google.com/maps/dir/?api=1&amp;destination=El+Saz%C3%B3n+de+mi+Jacal+1226+S+Caraway+Rd%2C+Jonesboro%2C+AR+72401&amp;destination_place_id=ChIJbUolCQAr1IcRory1gH1yFB0" data-es="Cómo llegar">Directions</a></nav>
 <dialog class="heads" id="heads" aria-labelledby="heads-t" aria-describedby="heads-w"><h2 id="heads-t" data-es="Es posible que estemos cerrados">We might be closed</h2><p id="heads-w"></p><div class="go"><a class="btn" href="tel:+18706093190" data-es="Llamar de todos modos">Call anyway</a><button class="btn later" type="button" data-es="Ahora no">Not now</button></div></dialog>
+<dialog class="heads" id="maps" aria-labelledby="maps-t"><h2 id="maps-t" data-es="Elija su app de mapas">Pick your map app</h2><div class="go"><a class="btn" id="apple" href="https://maps.apple.com/?daddr=1226%20S%20Caraway%20Rd%2C%20Jonesboro%2C%20AR%2072401">Apple Maps</a><a class="btn" id="google" href="https://www.google.com/maps/dir/?api=1&amp;destination=El+Saz%C3%B3n+de+mi+Jacal+1226+S+Caraway+Rd%2C+Jonesboro%2C+AR+72401&amp;destination_place_id=ChIJbUolCQAr1IcRory1gH1yFB0">Google Maps</a><button class="btn later" type="button" data-es="Ahora no">Not now</button></div></dialog>
 <script>
 // Shop time, whatever time zone the visitor is in. Times are minutes after midnight.
 function hours(){
@@ -151,6 +152,11 @@ function spanish(s){return s.replace("It's a holiday. Call us to check today's h
   document.querySelectorAll('[data-es]').forEach(function(e){e.textContent=es?e.dataset.es:e.dataset.en});
   st.textContent=es?spanish(en):en;btn.textContent=es?'English':'Español';btn.lang=es?'en':'es'});
 })();
+// Pop-ups close on any button, or a tap outside them
+function closes(box){box.addEventListener('click',function(e){
+ var r=box.getBoundingClientRect(),out=e.target===box&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);
+ if(out||e.target.closest('.btn'))box.close();
+})}
 // Outside business hours, give people a heads-up before the call goes through
 (function(){
  var box=document.getElementById('heads');if(!box.showModal)return;
@@ -159,9 +165,25 @@ function spanish(s){return s.replace("It's a holiday. Call us to check today's h
   var h=hours();if(h.open)return;
   e.preventDefault();document.getElementById('heads-w').textContent=document.documentElement.lang==='es'?spanish(h.why):h.why;box.showModal();
  });
- box.addEventListener('click',function(e){
-  var r=box.getBoundingClientRect(),out=e.target===box&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);
-  if(out||e.target.closest('.btn'))box.close();
+ closes(box);
+})();
+// Directions: the default map app on Android, a choice on iPhone and iPad, Google Maps everywhere else
+(function(){
+ var box=document.getElementById('maps'),google=document.getElementById('google');
+ closes(box);
+ document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href*="/maps/dir/"]');if(!a||a.closest('dialog,.map'))return;
+  var ua=navigator.userAgent,web=a.href,place=new URL(web).searchParams.get('destination');
+  if(/Android/.test(ua)){
+   // Send this tap to the map app, then put the web link back. If no app takes over, open the web link.
+   var left=false,gone=function(){left=true};
+   window.addEventListener('blur',gone,{once:true});document.addEventListener('visibilitychange',gone,{once:true});
+   a.href='geo:0,0?q='+encodeURIComponent(place);
+   setTimeout(function(){a.href=web},0);
+   setTimeout(function(){if(!left&&!document.hidden)location.href=web},2000);
+  }else if(box.showModal&&(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))){
+   e.preventDefault();google.href=web;box.showModal();
+  }
  });
 })();
 // Nothing loads from Google until someone asks for the map
